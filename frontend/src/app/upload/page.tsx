@@ -38,7 +38,15 @@ export default function UploadPage() {
     }
   }, [router]);
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, accept: { 'text/plain': ['.txt', '.log', '.csv'] }, maxFiles: 1 });
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({ 
+    onDrop, 
+    accept: { 
+      'text/plain': ['.txt', '.log'], 
+      'text/csv': ['.csv'],
+      'application/octet-stream': ['.log']
+    }, 
+    maxFiles: 1 
+  });
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-8 relative">

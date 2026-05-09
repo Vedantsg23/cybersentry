@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+load_dotenv()  # Load environment variables from .env file
+
 from app.api import routes
 from app.models.database import engine, Base
 
@@ -15,7 +18,7 @@ app = FastAPI(
 # CORS setup for local development
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For demo purposes
+    allow_origins=["http://localhost:3000"],  # For demo purposes
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
